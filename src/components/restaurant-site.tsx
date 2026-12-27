@@ -19,6 +19,7 @@ export function RestaurantSite({page}:{page:string}){
  const [customer,setCustomer]=useState({name:"",phone:"",fulfilment:"Pickup",instructions:""}),[orderMessage,setOrderMessage]=useState(""),[notice,setNotice]=useState("");
  const [reservation,setReservation]=useState({name:"",phone:"",date:"",time:"7:00 PM",guests:"2",requests:""}),[reservationMessage,setReservationMessage]=useState("");
  const [enquiry,setEnquiry]=useState({name:"",phone:"",email:"",subject:"General enquiry",message:""}),[lightbox,setLightbox]=useState<string|null>(null),[lastOrder,setLastOrder]=useState<Line[]|null>(null);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is browser-only; hydrate persisted demo state after mount to avoid SSR mismatch.
  useEffect(()=>{setSettings(read("st_settings",defaultSettings));setDishes(read("st_dishes",initialDishes));setOffers(read("st_offers",initialOffers));setGallery(read("st_gallery",initialGallery));setCart(read("st_cart",[]));const recent=read<OrderRecord[]>("st_orders",[]);if(recent[0]?.lines)setLastOrder(recent[0].lines);setCartReady(true);track("page_view:"+page)},[page]);
  useEffect(()=>{if(cartReady)save("st_cart",cart)},[cart,cartReady]);
  const categories=useMemo(()=>["All",...Array.from(new Set(dishes.map(d=>d.category)))],[dishes]);
