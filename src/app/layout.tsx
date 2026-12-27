@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import "./globals.css";
 export const metadata:Metadata={title:{default:"The Saffron Table | Contemporary Indian Dining",template:"%s | The Saffron Table"},description:"A modern expression of Indian hospitality. Explore our menu, reserve your table and discover seasonal dining at The Saffron Table.",metadataBase:new URL("https://saffrontable.example"),openGraph:{title:"The Saffron Table",description:"A modern expression of Indian hospitality.",type:"website",locale:"en_IN"},robots:{index:false,follow:false}};
-export default function RootLayout({children}:{children:ReactNode}){return <html lang="en-IN"><body>{children}</body></html>}
+export default function RootLayout({children}:{children:ReactNode}){return <html lang="en-IN"><body>{children}<Script id="restaurant-structured-data" type="application/ld+json" strategy="beforeInteractive">{JSON.stringify({"@context":"https://schema.org","@type":"Restaurant","name":"The Saffron Table","description":"A modern expression of Indian hospitality.","servesCuisine":["Indian","Contemporary Indian"],"priceRange":"₹₹","address":{"@type":"PostalAddress","streetAddress":"12, Lake View Road","addressLocality":"Ranchi","addressRegion":"Jharkhand","postalCode":"834001","addressCountry":"IN"},"url":"https://saffrontable.example"})}</Script></body></html>}
