@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useState,type FormEvent} from "react";
 import {defaultSettings,initialDishes,initialOffers,initialGallery,type Dish,type RestaurantSettings} from "@/lib/demo-data";
 const read=<T,>(k:string,f:T):T=>{try{const x=localStorage.getItem(k);return x?JSON.parse(x) as T:f}catch{return f}};
 const save=(k:string,v:unknown)=>localStorage.setItem(k,JSON.stringify(v));
@@ -10,7 +10,7 @@ export function AdminPanel(){
  const [reservations,setReservations]=useState<Item[]>([]),[enquiries,setEnquiries]=useState<Item[]>([]),[orders,setOrders]=useState<Item[]>([]),[events,setEvents]=useState<{name:string;at:string}[]>([]);
  const [dish,setDish]=useState({name:"",category:"Small Plates",description:"",price:"",image:"",veg:true}),[offer,setOffer]=useState({title:"",detail:"",price:"",tag:"SPECIAL"});
  useEffect(()=>{setAuthed(sessionStorage.getItem("st_admin_demo")==="yes");setDishes(read("st_dishes",initialDishes));setOffers(read("st_offers",initialOffers));setGallery(read("st_gallery",initialGallery));setSettings(read("st_settings",defaultSettings));setReservations(read("st_reservations",[]));setEnquiries(read("st_enquiries",[]));setOrders(read("st_orders",[]));setEvents(read("st_events",[]))},[]);
- const login=(e:React.FormEvent)=>{e.preventDefault();if(code==="saffron-demo"){sessionStorage.setItem("st_admin_demo","yes");setAuthed(true);setError("")}else setError("That demo code doesn't match. Check the README for the demo code.")};
+ const login=(e:FormEvent)=>{e.preventDefault();if(code==="saffron-demo"){sessionStorage.setItem("st_admin_demo","yes");setAuthed(true);setError("")}else setError("That demo code doesn't match. Check the README for the demo code.")};
  const logout=()=>{sessionStorage.removeItem("st_admin_demo");setAuthed(false)};
  const setD=(v:Dish[])=>{setDishes(v);save("st_dishes",v)},setO=(v:any[])=>{setOffers(v);save("st_offers",v)},setG=(v:string[])=>{setGallery(v);save("st_gallery",v)},setS=(v:RestaurantSettings)=>{setSettings(v);save("st_settings",v)};
  const status=(key:string,items:Item[],setter:(v:Item[])=>void,id:string,s:string)=>{const next=items.map(x=>x.id===id?{...x,status:s}:x);setter(next);save(key,next)};
