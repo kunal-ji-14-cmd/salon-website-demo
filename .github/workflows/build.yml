@@ -4,6 +4,9 @@ on:
     branches: [feature/the-saffron-table]
   pull_request:
     branches: [main]
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
