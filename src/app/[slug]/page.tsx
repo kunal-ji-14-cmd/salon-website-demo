@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import {RestaurantSite} from "@/components/restaurant-site";
 import {notFound} from "next/navigation";
 const pages=["menu","about","offers","gallery","reservations","contact"];
+const meta:Record<string,{title:string;description:string}>={menu:{title:"The Menu",description:"Explore thoughtful Indian small plates, kitchen favourites, desserts and drinks at The Saffron Table."},about:{title:"Our Story",description:"Meet the philosophy behind The Saffron Table: generous Indian cooking, seasonal ingredients and warm hospitality."},offers:{title:"Offers & Specials",description:"Discover seasonal menus, family dining and special occasions at The Saffron Table."},gallery:{title:"Gallery",description:"A look inside the food and atmosphere of The Saffron Table."},reservations:{title:"Reserve a Table",description:"Request a table at The Saffron Table. Reservations are pending until confirmed by the restaurant."},contact:{title:"Contact & Location",description:"Find The Saffron Table, check opening hours or send a restaurant enquiry."}};
 export function generateStaticParams(){return pages.map(slug=>({slug}));}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;return meta[slug]?{title:meta[slug].title,description:meta[slug].description,openGraph:{title:meta[slug].title,description:meta[slug].description}}:{title:"The Saffron Table"};}
 export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;if(!pages.includes(slug))notFound();return <RestaurantSite page={slug}/>;}
