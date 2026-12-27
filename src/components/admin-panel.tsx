@@ -13,6 +13,7 @@ export function AdminPanel(){
  const [dishes,setDishes]=useState<Dish[]>(initialDishes),[offers,setOffers]=useState<Offer[]>(initialOffers),[gallery,setGallery]=useState<string[]>(initialGallery),[settings,setSettings]=useState<RestaurantSettings>(defaultSettings);
  const [reservations,setReservations]=useState<Item[]>([]),[enquiries,setEnquiries]=useState<Item[]>([]),[orders,setOrders]=useState<Item[]>([]),[events,setEvents]=useState<{name:string;at:string}[]>([]);
  const [dish,setDish]=useState({name:"",category:"Small Plates",description:"",price:"",image:"",veg:true}),[offer,setOffer]=useState({title:"",detail:"",price:"",tag:"SPECIAL"});
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate the browser-local demo workspace after mount.
  useEffect(()=>{setAuthed(sessionStorage.getItem("st_admin_demo")==="yes");setDishes(read("st_dishes",initialDishes));setOffers(read("st_offers",initialOffers));setGallery(read("st_gallery",initialGallery));setSettings(read("st_settings",defaultSettings));setReservations(read("st_reservations",[]));setEnquiries(read("st_enquiries",[]));setOrders(read("st_orders",[]));setEvents(read("st_events",[]))},[]);
  const login=(e:FormEvent)=>{e.preventDefault();if(code==="saffron-demo"){sessionStorage.setItem("st_admin_demo","yes");setAuthed(true);setError("")}else setError("That demo code doesn't match. Check the README for the demo code.")};
  const logout=()=>{sessionStorage.removeItem("st_admin_demo");setAuthed(false)};
