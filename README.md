@@ -9,7 +9,7 @@ Premium restaurant website demonstration created by CURAKART. The restaurant is 
 - WhatsApp deep-link ordering and reservation enquiry handoff
 
 ## Run locally
-1. Install Node.js 20.9+.
+1. Install Node.js 26.x (the configured Vercel runtime).
 2. Run `npm install`.
 3. Run `npm run dev` and open http://localhost:3000.
 
