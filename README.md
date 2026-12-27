@@ -1,34 +1,47 @@
 # CURAKART · The Saffron Table
 
-Premium restaurant website demonstration created by CURAKART. The restaurant is fictional; all menu content is illustrative.
+A premium, fictional restaurant website demo built by CURAKART for sales presentations. This is a front-end demonstration, not a live restaurant ordering platform.
 
-## Stack
-- Next.js App Router, React and TypeScript
-- Custom responsive CSS design system
-- Browser-local demo persistence for menu, offers, settings, reservations, enquiries and admin changes
-- WhatsApp deep-link ordering and reservation enquiry handoff
+## Architecture
+- Next.js App Router, React and TypeScript.
+- Static HTML export (out/) hosted on Cloudflare Pages.
+- No database, server runtime, authentication, payment processing or private backend.
+- Browser-local storage for menu, offers, gallery, restaurant settings, reservation enquiries, customer enquiries and demo analytics.
+- WhatsApp deep links for order and reservation handoff. The customer still sends the message and the restaurant confirms it.
 
 ## Run locally
-1. Install Node.js 26.x (the configured Vercel runtime).
-2. Run `npm install`.
-3. Run `npm run dev` and open http://localhost:3000.
+- Install Node.js 22 LTS.
+- Run npm install.
+- Run npm run dev and open http://localhost:3000.
+- Production static build: npm run build (output: out/).
 
-## Demo admin
-Open `/admin`. Demo access code: `saffron-demo`.
+## Cloudflare Pages deployment
+Create a Cloudflare Pages project connected to this GitHub repository and select branch feature/the-saffron-table for the demo.
 
-**Demo-only security:** Records are stored in this browser's localStorage and are not shared across devices. Demo authentication is not production security. A live client deployment requires Supabase Auth, tenant-scoped database tables, Row Level Security, protected server actions, server-side validation and private image storage.
+Build settings:
+- Framework preset: Next.js (Static HTML Export) or None if unavailable.
+- Build command: npm run build.
+- Build output directory: out.
+- Node.js version: 22 (set NODE_VERSION=22 in Pages environment variables).
+- Set NEXT_PUBLIC_SITE_URL to the final Cloudflare Pages URL or custom demo domain before building.
 
-## WhatsApp and customer intent
-The WhatsApp number is intentionally unconfigured. Set it in Admin → Settings before testing the handoff. The app prepares an order or reservation message; the customer must send it in WhatsApp and the restaurant must confirm it. No payment is collected and no order is claimed as confirmed.
+Alternatively, after authenticating Wrangler:
+npx wrangler pages deploy out --project-name=curakart-restaurant-demo
 
-## Launch checklist
-- Replace fictional brand, contact, address, map, social and menu data.
-- Configure a Supabase project and apply production schema/migrations.
-- Configure canonical domain, sitemap, robots policy and Restaurant structured data.
-- Replace demo auth/localStorage with authenticated, tenant-scoped server persistence.
-- Add client-approved privacy policy and terms.
-- Verify image licensing and replace demo photography with approved restaurant assets.
-- Enable search indexing only after client approval and launch readiness.
+The project is configured for static export. Do not add API routes, middleware, server actions or image optimization without revisiting the Cloudflare architecture.
 
-## Analytics
-Demo analytics count events in the current browser only. They start at zero and are not business-wide or server-verified metrics.
+## Demo behaviour and limitations
+- Admin is intentionally open; there is no login or password.
+- Changes persist only in the current browser's localStorage. They do not sync across devices or visitors.
+- Analytics are local demonstration event counts, not real traffic or unique visitors.
+- WhatsApp phone number must be configured in Admin → Settings. The site prepares a message but does not send it automatically.
+- Reservations and customer messages are enquiry handoffs, not confirmed bookings.
+- No online payments, revenue reporting, confirmed orders or fake reviews.
+- The sample restaurant, menu, chef and location are fictional. Replace them before any public client launch.
+
+## Before presenting to a restaurant owner
+1. Set the restaurant name, phone, WhatsApp number, email, address, map URL, hours and social links.
+2. Review menu names, prices, dietary labels, add-ons and availability.
+3. Check WhatsApp ordering and reservation handoff using a real configured business number.
+4. Replace sample photography with client-approved/licensed images.
+5. Keep the demo noindex until the restaurant approves its real brand and public launch.
