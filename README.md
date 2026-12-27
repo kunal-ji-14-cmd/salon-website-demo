@@ -16,6 +16,8 @@ A premium, fictional restaurant website demo built by CURAKART for sales present
 - Production static build: npm run build (output: out/).
 
 ## Cloudflare Pages deployment
+
+The connected Pages project uses `feature/the-saffron-table` as its production branch. Keep the repository root as `/`, build with `npm run build`, and publish `out/`.
 Create a Cloudflare Pages project connected to this GitHub repository and select branch feature/the-saffron-table for the demo.
 
 Build settings:
